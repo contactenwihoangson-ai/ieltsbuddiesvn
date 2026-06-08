@@ -1,0 +1,6 @@
+{
+  "name": "Hệ thống Làm bài & Nộp bài Tự luận",
+  "description": "Không gian luyện viết, tự luận trực tuyến với tính năng đếm từ, lưu nháp tự động và bảng quản lý dành cho nhà trường, giáo viên tra cứu.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

@@ -1,0 +1,119 @@
+{
+  "entities": {
+    "Assignment": {
+      "title": "Assignment",
+      "description": "Represents an IELTS writing or speaking exam prompt",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "The unique assignment ID"
+        },
+        "title": {
+          "type": "string",
+          "description": "General title of the prompt"
+        },
+        "category": {
+          "type": "string",
+          "description": "The category, e.g. IELTS Writing Task 1, Task 2, Speak, Ngữ Văn"
+        },
+        "prompt": {
+          "type": "string",
+          "description": "The markdown prompt instruction content"
+        },
+        "minWords": {
+          "type": "integer",
+          "description": "The recommended minimum duration/word size"
+        },
+        "maxWords": {
+          "type": "integer",
+          "description": "The recommended maximum duration/word size"
+        },
+        "suggestedTime": {
+          "type": "integer",
+          "description": "Suggested processing time in minutes"
+        },
+        "image": {
+          "type": "string",
+          "description": "Optional prompt image base64 resource"
+        }
+      },
+      "required": ["id", "title", "category", "prompt", "minWords", "maxWords", "suggestedTime"]
+    },
+    "Submission": {
+      "title": "Submission",
+      "description": "Represents a student's answer submission (text or audio)",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Unique submission document ID"
+        },
+        "assignmentId": {
+          "type": "string",
+          "description": "The ID of the assignment submitted for"
+        },
+        "assignmentTitle": {
+          "type": "string",
+          "description": "The title of the assignment"
+        },
+        "studentName": {
+          "type": "string",
+          "description": "The full name of the student"
+        },
+        "studentId": {
+          "type": "string",
+          "description": "Optional unique student identity"
+        },
+        "studentClass": {
+          "type": "string",
+          "description": "The class of the student"
+        },
+        "content": {
+          "type": "string",
+          "description": "The textual answer content or base64 recorded audio data"
+        },
+        "wordCount": {
+          "type": "integer",
+          "description": "The exact word count or seconds duration of audio speaking"
+        },
+        "submittedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "ISO date-time when submitted"
+        },
+        "isAudio": {
+          "type": "boolean",
+          "description": "Mark if the paper is an audio recording speaking test answers"
+        }
+      },
+      "required": ["id", "assignmentId", "assignmentTitle", "studentName", "studentClass", "content", "wordCount", "submittedAt"]
+    },
+    "ActiveAssignment": {
+      "title": "ActiveAssignment",
+      "description": "The centrally synchronized active exam assignment metadata",
+      "type": "object",
+      "properties": {
+        "assignmentId": {
+          "type": "string",
+          "description": "The ID of the currently active assignment loaded for all users"
+        }
+      },
+      "required": ["assignmentId"]
+    }
+  },
+  "firestore": {
+    "assignments/{assignmentId}": {
+      "schema": "Assignment",
+      "description": "List of editable and default exam assignments"
+    },
+    "config/active_assignment": {
+      "schema": "ActiveAssignment",
+      "description": "Active selection loaded across all teacher and student browsers"
+    },
+    "submissions/{submissionId}": {
+      "schema": "Submission",
+      "description": "The central repository containing all students' submissions"
+    }
+  }
+}

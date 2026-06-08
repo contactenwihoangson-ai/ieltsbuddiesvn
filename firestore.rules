@@ -1,0 +1,29 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Default-deny gate
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    // Helper functions
+    function isValidId(id) {
+      return id is string && id.size() <= 128;
+    }
+
+    // Assignments collection
+    match /assignments/{assignmentId} {
+      allow read, write: if true;
+    }
+
+    // Config collection holding active assignment selection
+    match /config/{anyConfigId} {
+      allow read, write: if true;
+    }
+
+    // Submissions collection
+    match /submissions/{submissionId} {
+      allow read, write: if true;
+    }
+  }
+}

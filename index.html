@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>My Google AI Studio App</title>
+    <script id="fetch-protection-script">
+      (function() {
+        try {
+          const originalFetch = window.fetch;
+          Object.defineProperty(window, 'fetch', {
+            get: function() { return originalFetch; },
+            set: function(v) { console.warn("Interception: fetch is read-only."); },
+            configurable: true,
+            enumerable: true
+          });
+        } catch (e) {
+          console.warn("Unable to configure window.fetch:", e);
+        }
+        
+        try {
+          const originalGlobalThisFetch = globalThis.fetch;
+          Object.defineProperty(globalThis, 'fetch', {
+            get: function() { return originalGlobalThisFetch; },
+            set: function(v) { console.warn("Interception: globalThis.fetch is read-only."); },
+            configurable: true,
+            enumerable: true
+          });
+        } catch (e) {
+          console.warn("Unable to configure globalThis.fetch:", e);
+        }
+      })();
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
+
